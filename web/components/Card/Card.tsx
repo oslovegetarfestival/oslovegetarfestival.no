@@ -35,6 +35,7 @@ type TypeProps = "event" | "eventWithDate" | "news"
 type Props = {
   data: Item[]
   type?: TypeProps
+  isEagerLoadImages?: boolean
   isScroll?: boolean
   isSplit?: boolean
   isHideDate?: boolean
@@ -70,6 +71,7 @@ const createEventDate = ({ type, item }: EventDateProps) => {
 export const Card = ({
   data,
   type,
+  isEagerLoadImages = false,
   isScroll,
   isSplit,
   isHideDate,
@@ -99,6 +101,7 @@ export const Card = ({
               width={468} // = Largest width on any screen size
               height={352}
               isHideCaption
+              loading={isEagerLoadImages ? "eager" : "lazy"}
             />
             <div className={styles.content}>
               {!isHideDate && (
