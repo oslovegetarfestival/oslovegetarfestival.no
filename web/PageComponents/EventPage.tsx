@@ -88,12 +88,13 @@ const EventPage: NextPage<Props> = ({ page = {} }) => {
           },
         }}
         url={page?.slug?.current}
-        images={[
-          urlForImage(currentEvent?.image)?.width(1200).fit("max").url(),
-        ]}
+        image={
+          currentEvent?.image?.asset &&
+          urlForImage(currentEvent.image).width(1200).fit("max").url()
+        }
         description={currentEvent?.intro}
         organizer={{
-          type: "Organization",
+          "@type": "Organization",
           name: "Oslo Vegetarfestival",
           url: "https://www.oslovegetarfestival.no",
         }}
@@ -101,8 +102,7 @@ const EventPage: NextPage<Props> = ({ page = {} }) => {
           url: "https://www.oslovegetarfestival.no/billett",
           availability: "https://schema.org/InStock",
         }}
-        eventStatus="EventScheduled"
-        eventAttendanceMode="OfflineEventAttendanceMode"
+        eventStatus="https://schema.org/EventScheduled"
       />
     </>
   )

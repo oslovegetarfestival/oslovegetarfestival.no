@@ -50,7 +50,6 @@ export const Button = ({
 
     // External link
     return (
-      // eslint-disable-next-line react/jsx-no-target-blank
       <a
         onClick={onClick}
         href={link}
