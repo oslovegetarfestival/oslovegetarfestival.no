@@ -1,22 +1,20 @@
 import type { NextPage } from "next"
-import dynamic from "next/dynamic"
 
 import { sanityClient } from "lib/sanity"
 import { getQueryFromSlug } from "lib/getQueryFromSlug"
 
 import { PageLayout } from "components/PageLayout"
 
-// Dynamic imports
-const FrontPage = dynamic(() => import("PageComponents/FrontPage"))
-const GenericPage = dynamic(() => import("PageComponents/GenericPage"))
-const NewsMainPage = dynamic(() => import("PageComponents/NewsMainPage"))
-const NewsPage = dynamic(() => import("PageComponents/NewsPage"))
-const ExhibitorPage = dynamic(() => import("PageComponents/ExhibitorPage"))
-const ExhibitorMainPage = dynamic(
-  () => import("PageComponents/ExhibitorMainPage"),
-)
-const EventPage = dynamic(() => import("PageComponents/EventPage"))
-const EventMainPage = dynamic(() => import("PageComponents/EventMainPage"))
+// Import these normally (not with next/dynamic), otherwise the page is blank
+// on link clicks while the template downloads
+import FrontPage from "PageComponents/FrontPage"
+import GenericPage from "PageComponents/GenericPage"
+import NewsMainPage from "PageComponents/NewsMainPage"
+import NewsPage from "PageComponents/NewsPage"
+import ExhibitorPage from "PageComponents/ExhibitorPage"
+import ExhibitorMainPage from "PageComponents/ExhibitorMainPage"
+import EventPage from "PageComponents/EventPage"
+import EventMainPage from "PageComponents/EventMainPage"
 
 type Props = {
   [key: string]: any
