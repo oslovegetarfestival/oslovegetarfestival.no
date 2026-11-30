@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /redirect/ 
+Disallow: /redirect/
+
+Sitemap: https://www.oslovegetarfestival.no/sitemap.xml

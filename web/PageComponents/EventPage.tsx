@@ -87,7 +87,7 @@ const EventPage: NextPage<Props> = ({ page = {} }) => {
             addressCountry: "NO",
           },
         }}
-        url={page?.slug?.current}
+        url={`https://www.oslovegetarfestival.no${currentEvent?.slug?.current}`}
         image={
           currentEvent?.image?.asset &&
           urlForImage(currentEvent.image).width(1200).fit("max").url()
@@ -98,10 +98,15 @@ const EventPage: NextPage<Props> = ({ page = {} }) => {
           name: "Oslo Vegetarfestival",
           url: "https://www.oslovegetarfestival.no",
         }}
-        offers={{
-          url: "https://www.oslovegetarfestival.no/billett",
-          availability: "https://schema.org/InStock",
-        }}
+        // Don't advertise tickets for past events
+        offers={
+          isOldEvent(currentEvent?.startDateTime)
+            ? undefined
+            : {
+                url: "https://www.oslovegetarfestival.no/billett",
+                availability: "https://schema.org/InStock",
+              }
+        }
         eventStatus="https://schema.org/EventScheduled"
       />
     </>

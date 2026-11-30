@@ -57,19 +57,8 @@ export const Seo = ({
   const defaultImage =
     "https://oslovegetarfestival.no/logo-default-some.png?v=1"
 
-  const images = []
-
-  if (mainImage != null) {
-    images.push({ url: mainImage })
-  }
-
-  if (seoImage != null) {
-    images.push({ url: seoImage })
-  }
-
-  if (images.length < 1) {
-    images.push({ url: defaultImage })
-  }
+  // The dedicated SEO image takes priority over the main image
+  const imageUrl = seoImage || mainImage || defaultImage
 
   // Canonical url
   const canonicalUrl = `https://www.oslovegetarfestival.no${
@@ -83,7 +72,9 @@ export const Seo = ({
         description,
         openGraph: {
           type: "website",
-          images,
+          url: canonicalUrl,
+          siteName: customSiteName || SITE_NAME,
+          images: [{ url: imageUrl }],
         },
         canonical: canonicalUrl,
         noindex: page?.seo?.hidden,
