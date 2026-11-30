@@ -32,10 +32,9 @@ export const Video = ({ id, isAutoplay = false }: Props) => {
 
   // Note: Autoplay will only work if video is by default set to mute
   // Note: Loop only works if we've defined a playlist
-  // Note: Keep the player controls, autoplaying video must be possible to pause (WCAG 2.2.2)
   const autoplayParams =
     isAutoplay && !isReducedMotion
-      ? `&autoplay=1&mute=1&loop=1&playlist=${id}`
+      ? `&autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&disablekb=1`
       : ""
 
   return (
