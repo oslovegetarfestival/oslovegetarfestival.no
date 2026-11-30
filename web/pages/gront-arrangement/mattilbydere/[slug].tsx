@@ -21,9 +21,15 @@ const Page: NextPage<Props> = ({ page = {} }) => {
     <>
       <Seo page={page} customSiteName="Grønnere mat på arrangementer" />
 
+      <a href="#main" className="skip-link">
+        Hopp til innhold
+      </a>
+
       <HeaderGreenEvents />
 
       <main
+        id="main"
+        tabIndex={-1}
         data-animate-in
         key={router.asPath}
         style={{ paddingBottom: "60px" }}
@@ -62,9 +68,11 @@ export const getStaticPaths = async () => {
   const queryAllPages = `*[_type == "greenEventsFoodProvider" && slug.current != ''] {'slug': slug.current}`
   const paths = (await sanityClient.fetch(queryAllPages)) || []
   return {
-    //@ts-ignore
-    paths: paths.map(({ slug }) => ({ params: { slug } })),
-    fallback: true,
+    // Sanity stores the full path, but the route param is only the last part
+    paths: paths.map(({ slug }: { slug: string }) => ({
+      params: { slug: slug.replace("/gront-arrangement/mattilbydere/", "") },
+    })),
+    fallback: "blocking",
   }
 }
 
@@ -73,6 +81,11 @@ export const getStaticProps = async ({ params }: Props) => {
   const query = `*[_type == 'greenEventsFoodProvider' && slug.current == $slug][0]`
   const queryParams = { slug: `/gront-arrangement/mattilbydere/${params.slug}` }
   const result = await sanityClient.fetch(query, queryParams)
+
+  if (!result) {
+    return { notFound: true }
+  }
+
   return {
     props: {
       page: result,

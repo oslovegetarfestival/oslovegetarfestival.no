@@ -25,9 +25,15 @@ const Page: NextPage<Props> = ({ page = {} }) => {
         customCanonicalUrl="/gront-arrangement"
       />
 
+      <a href="#main" className="skip-link">
+        Hopp til innhold
+      </a>
+
       <HeaderGreenEvents />
 
       <main
+        id="main"
+        tabIndex={-1}
         data-animate-in
         key={router.asPath}
         style={{ paddingBottom: "60px" }}
@@ -60,7 +66,7 @@ export default Page
 // Get data for this particular page
 export const getStaticProps = async () => {
   const query = `*[_type == 'greenEvents' && slug.current == '/gront-arrangement/forside'][0]`
-  const result = await await sanityClient.fetch(query)
+  const result = await sanityClient.fetch(query)
   return {
     props: {
       page: result,

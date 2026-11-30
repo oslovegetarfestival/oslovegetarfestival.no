@@ -12,7 +12,11 @@ export function useSmoothScroll() {
   const router = useRouter()
 
   const setSmoothScroll = (isSmooth: boolean) => {
-    document.documentElement.style.scrollBehavior = isSmooth ? "smooth" : "auto"
+    const isReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+    document.documentElement.style.scrollBehavior =
+      isSmooth && !isReducedMotion ? "smooth" : "auto"
   }
 
   useEffect(() => {

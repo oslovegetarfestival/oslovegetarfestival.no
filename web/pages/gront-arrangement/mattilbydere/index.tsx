@@ -38,7 +38,7 @@ const groupFoodProviderByType = (data: FoodProvider[]) => {
       }
       return result
     },
-    []
+    [],
   )
   return grouped
 }
@@ -53,55 +53,62 @@ const Page: NextPage<Props> = ({ page = {}, foodProviders = {} }) => {
     <>
       <Seo page={page} customSiteName="Grønnere mat på arrangementer" />
 
+      <a href="#main" className="skip-link">
+        Hopp til innhold
+      </a>
+
       <HeaderGreenEvents />
 
-      <main
-        data-animate-in
-        key={router.asPath}
-        style={{ paddingBottom: "60px" }}
-      >
-        <Section verticalPadding="large" noPadding="top">
-          <h1 className="page-title">{page?.title}</h1>
-          <p className="lead">{page?.intro}</p>
+      <main id="main" tabIndex={-1} data-animate-in key={router.asPath}>
+        <div style={{ paddingBottom: "60px" }}>
+          <Section verticalPadding="large" noPadding="top">
+            <h1 className="page-title">{page?.title}</h1>
+            <p className="lead">{page?.intro}</p>
+          </Section>
+
+          <Section width="medium">
+            <SanityImageWrap
+              image={page?.image}
+              isFeaturedImage
+              loading="eager"
+            />
+          </Section>
+
+          {page?.contentBlocks?.map((module: any) => (
+            <SanityBlockModule data={module} key={module._key} />
+          ))}
+        </div>
+
+        <Section width="large">
+          <Block bottom="2">
+            <p className="font-strike">Hopp til: </p>
+          </Block>
+          <Flex align="center" gap="small" wrap>
+            {groupedByType?.map(({ title }) => (
+              <Button
+                size="small"
+                isArrow={false}
+                key={title}
+                link={`#${title}`}
+              >
+                {title}
+              </Button>
+            ))}
+          </Flex>
         </Section>
 
-        <Section width="medium">
-          <SanityImageWrap
-            image={page?.image}
-            isFeaturedImage
-            loading="eager"
-          />
-        </Section>
+        {groupedByType?.map(({ title, items }: FoodProvider) => (
+          <Section width="large" verticalPadding="large" key={title}>
+            <Flow>
+              <h2 className="sticky-section-header" id={title}>
+                {title}
+              </h2>
 
-        {page?.contentBlocks?.map((module: any) => (
-          <SanityBlockModule data={module} key={module._key} />
+              <Card data={items} isSplit />
+            </Flow>
+          </Section>
         ))}
       </main>
-
-      <Section width="large">
-        <Block bottom="2">
-          <p className="font-strike">Hopp til: </p>
-        </Block>
-        <Flex align="center" gap="small" wrap>
-          {groupedByType?.map(({ title }) => (
-            <Button size="small" isArrow={false} key={title} link={`#${title}`}>
-              {title}
-            </Button>
-          ))}
-        </Flex>
-      </Section>
-
-      {groupedByType?.map(({ title, items }: FoodProvider) => (
-        <Section width="large" verticalPadding="large" key={title}>
-          <Flow>
-            <h2 className="sticky-section-header" id={title}>
-              {title}
-            </h2>
-
-            <Card data={items} isSplit />
-          </Flow>
-        </Section>
-      ))}
 
       <FooterGreenEvents />
     </>

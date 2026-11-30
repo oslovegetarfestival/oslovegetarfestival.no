@@ -27,6 +27,13 @@ type EventGroupedItem = {
   items: EventItem[]
 }
 
+const EVENT_FILTERS = [
+  { value: "", label: "Vis alt" },
+  { value: "kokkekurs", label: "Kokkekurs" },
+  { value: "foredrag", label: "Foredrag" },
+  { value: "annet", label: "Annet" },
+]
+
 const groupEventByDate = (data: EventItem[]) => {
   if (!data) return []
 
@@ -162,50 +169,18 @@ const EventMainPage: NextPage<Props> = ({ page = {} }) => {
                   <p>Vis kun: </p>
                 </Block>
                 <Flex align="center" gap="small" wrap>
-                  <Button
-                    color={currentFilter === "" ? "orange" : "blueberry"}
-                    size="small"
-                    isArrow={false}
-                    onClick={() => {
-                      handleFilterClick("")
-                    }}
-                  >
-                    Vis alt
-                  </Button>
-                  <Button
-                    color={
-                      currentFilter === "kokkekurs" ? "orange" : "blueberry"
-                    }
-                    size="small"
-                    isArrow={false}
-                    onClick={() => {
-                      handleFilterClick("kokkekurs")
-                    }}
-                  >
-                    Kokkekurs
-                  </Button>
-                  <Button
-                    color={
-                      currentFilter === "foredrag" ? "orange" : "blueberry"
-                    }
-                    size="small"
-                    isArrow={false}
-                    onClick={() => {
-                      handleFilterClick("foredrag")
-                    }}
-                  >
-                    Foredrag
-                  </Button>
-                  <Button
-                    color={currentFilter === "annet" ? "orange" : "blueberry"}
-                    size="small"
-                    isArrow={false}
-                    onClick={() => {
-                      handleFilterClick("annet")
-                    }}
-                  >
-                    Annet
-                  </Button>
+                  {EVENT_FILTERS.map(({ value, label }) => (
+                    <Button
+                      key={value}
+                      color={currentFilter === value ? "orange" : "blueberry"}
+                      size="small"
+                      isArrow={false}
+                      isPressed={currentFilter === value}
+                      onClick={() => handleFilterClick(value)}
+                    >
+                      {label}
+                    </Button>
+                  ))}
                 </Flex>
               </div>
             </Flex>
@@ -240,7 +215,7 @@ const EventMainPage: NextPage<Props> = ({ page = {} }) => {
                 <Flow>
                   <h2
                     className="sticky-section-header"
-                    id={index === 0 ? "Barneteltet" : ""}
+                    id={index === 0 ? "Barneteltet" : undefined}
                   >
                     For barn - {weekDay(startDate)}
                   </h2>
@@ -258,7 +233,7 @@ const EventMainPage: NextPage<Props> = ({ page = {} }) => {
                 <Flow>
                   <h2
                     className="sticky-section-header"
-                    id={index === 0 ? "Hundehjørnet" : ""}
+                    id={index === 0 ? "Hundehjørnet" : undefined}
                   >
                     For hunder - {weekDay(startDate)}
                   </h2>

@@ -13,6 +13,8 @@ type Props = {
   onClick?: () => void
   children: React.ReactNode
   isWrap?: boolean
+  isPressed?: boolean
+  isExpanded?: boolean
 }
 
 export const Button = ({
@@ -25,6 +27,8 @@ export const Button = ({
   children,
   onClick,
   isWrap,
+  isPressed,
+  isExpanded,
 }: Props) => {
   const isInternalLink = link?.startsWith("/")
 
@@ -50,7 +54,6 @@ export const Button = ({
 
     // External link
     return (
-      // eslint-disable-next-line react/jsx-no-target-blank
       <a
         onClick={onClick}
         href={link}
@@ -65,7 +68,13 @@ export const Button = ({
 
   // Button
   return (
-    <button onClick={onClick} className={buttonClass} type={type}>
+    <button
+      onClick={onClick}
+      className={buttonClass}
+      type={type}
+      aria-pressed={isPressed}
+      aria-expanded={isExpanded}
+    >
       {children}
     </button>
   )

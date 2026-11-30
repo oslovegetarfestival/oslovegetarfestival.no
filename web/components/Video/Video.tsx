@@ -12,6 +12,7 @@ export const Video = ({ id, isAutoplay = false }: Props) => {
 
   useEffect(() => {
     if (isInView || !isAutoplay) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const options = {
       rootMargin: "0px",

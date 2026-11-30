@@ -163,7 +163,7 @@ export default MapPage
 
 // Get data for this particular page
 const query =
-  '*[_type == "exhibitor"] | order(title) {..., ...type->{"type": title}}'
+  '*[_type == "exhibitor"] | order(title) {_id, title, slug, menu, area, ...type->{"type": title}}'
 
 export const getStaticProps = async () => {
   const data = await sanityClient.fetch(query)

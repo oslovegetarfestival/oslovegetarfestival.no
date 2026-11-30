@@ -1,4 +1,5 @@
-import { NextSeo } from "next-seo"
+import Head from "next/head"
+import { generateNextSeo } from "next-seo/pages"
 
 import { urlForImage } from "lib/sanity"
 
@@ -31,7 +32,6 @@ export const Seo = ({
   isFrontPage,
   customSiteName,
   customCanonicalUrl,
-  ...rest
 }: SeoProps) => {
   const SITE_NAME = "Oslo Vegetarfestival"
   const title = page?.seo?.title || page?.title || customSiteName || SITE_NAME
@@ -43,33 +43,22 @@ export const Seo = ({
     "Velkommen til Oslo Vegetarfestival 29.-30. mai 2027"
 
   // Ordinary main image
-  const mainImage =
-    page?.image?.asset &&
-    urlForImage(page?.image)?.width(1200).height(630).url()
+  const mainImage = page?.image?.asset
+    ? urlForImage(page.image).width(1200).height(630).url()
+    : undefined
 
   // SEO image
-  const seoImage =
-    page?.seo?.image?.asset &&
-    urlForImage(page?.seo?.image)?.width(1200).height(630).url()
+  const seoImage = page?.seo?.image?.asset
+    ? urlForImage(page.seo.image).width(1200).height(630).url()
+    : undefined
 
   // Default image
   // TODO: Find a better default image
   const defaultImage =
     "https://oslovegetarfestival.no/logo-default-some.png?v=1"
 
-  const images = []
-
-  if (mainImage != null) {
-    images.push({ url: mainImage })
-  }
-
-  if (seoImage != null) {
-    images.push({ url: seoImage })
-  }
-
-  if (images.length < 1) {
-    images.push({ url: defaultImage })
-  }
+  // The dedicated SEO image takes priority over the main image
+  const imageUrl = seoImage || mainImage || defaultImage
 
   // Canonical url
   const canonicalUrl = `https://www.oslovegetarfestival.no${
@@ -77,18 +66,20 @@ export const Seo = ({
   }`
 
   return (
-    <NextSeo
-      title={`${title}${siteName}`}
-      description={description}
-      openGraph={{
-        type: "website",
-        //@ts-ignore
-        images,
-      }}
-      canonical={canonicalUrl}
-      noindex={page?.seo?.hidden}
-      nofollow={page?.seo?.hidden}
-      {...rest}
-    />
+    <Head>
+      {generateNextSeo({
+        title: `${title}${siteName}`,
+        description,
+        openGraph: {
+          type: "website",
+          url: canonicalUrl,
+          siteName: customSiteName || SITE_NAME,
+          images: [{ url: imageUrl }],
+        },
+        canonical: canonicalUrl,
+        noindex: page?.seo?.hidden,
+        nofollow: page?.seo?.hidden,
+      })}
+    </Head>
   )
 }

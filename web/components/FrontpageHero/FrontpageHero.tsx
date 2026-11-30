@@ -12,9 +12,11 @@ export const FrontpageHero = () => {
         className={styles.heroContent}
       >
         <div className={styles.logo}>
-          <span>Oslo</span>
-          <span>Vegetar</span>
-          <span>festival</span>
+          <h1 className={styles.title}>
+            <span>Oslo </span>
+            <span>Vegetar</span>
+            <span>festival</span>
+          </h1>
           <Block top="5">
             <span className={styles.date}>Kubaparken</span>
             <span className={styles.date}>29.-30. mai 2027</span>
@@ -33,15 +35,19 @@ export const FrontpageHero = () => {
         </div>
       </Section>
 
+      {/* Only the image matching the screen size is downloaded */}
       <div className={styles.heroImage}>
-        <img src="/frontpage-hero-2026.png" alt="Pure food. Pure energy." />
-      </div>
-
-      <div className={styles.heroImageMobile}>
-        <img
-          src="/frontpage-hero-mobile-2026.png"
-          alt="Pure food. Pure energy."
-        />
+        <picture>
+          <source
+            media="(min-width: 750px)"
+            srcSet="/frontpage-hero-2026.png"
+          />
+          <img
+            src="/frontpage-hero-mobile-2026.png"
+            alt="Pure food. Pure energy."
+            fetchPriority="high"
+          />
+        </picture>
       </div>
     </div>
   )
