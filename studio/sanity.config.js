@@ -12,8 +12,14 @@ export default defineConfig({
   schema: {
     types: schemas,
   },
-  // Loads of code to only allow "update" and "publish" for settings :(
+  // Hide Sanity's announcements and extra features (comments are turned off below)
+  announcements: { enabled: false },
+  releases: { enabled: false },
+  scheduledDrafts: { enabled: false },
+  tasks: { enabled: false },
   document: {
+    comments: { enabled: false },
+    // Loads of code to only allow "update" and "publish" for settings :(
     newDocumentOptions: (prev, { creationContext }) => {
       if (creationContext.type === "global") {
         return prev.filter(
