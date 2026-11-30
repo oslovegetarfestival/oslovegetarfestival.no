@@ -54,12 +54,14 @@ export default Page
 
 // Find all green event pages - needed to build everything static
 export const getStaticPaths = async () => {
-  const queryAllPages = `*[_type == "greenEvents" && slug.current != '' && slug.current != '/gront-arrangement/forside'] {'slug': slug.current}`
+  const queryAllPages = `*[_type == "greenEvents" && slug.current != '' && !(slug.current in ['/gront-arrangement/forside', '/gront-arrangement/mattilbydere'])] {'slug': slug.current}`
   const paths = (await sanityClient.fetch(queryAllPages)) || []
   return {
-    //@ts-ignore
-    paths: paths.map(({ slug }) => ({ params: { slug } })),
-    fallback: true,
+    // Sanity stores the full path, but the route param is only the last part
+    paths: paths.map(({ slug }: { slug: string }) => ({
+      params: { slug: slug.replace("/gront-arrangement/", "") },
+    })),
+    fallback: "blocking",
   }
 }
 
@@ -68,6 +70,11 @@ export const getStaticProps = async ({ params }: Props) => {
   const query = `*[_type == 'greenEvents' && slug.current == $slug][0]`
   const queryParams = { slug: `/gront-arrangement/${params.slug}` }
   const result = await sanityClient.fetch(query, queryParams)
+
+  if (!result) {
+    return { notFound: true }
+  }
+
   return {
     props: {
       page: result,

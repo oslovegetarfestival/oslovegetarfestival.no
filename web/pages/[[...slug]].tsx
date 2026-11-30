@@ -80,7 +80,7 @@ export async function getStaticProps({ params }: Props) {
 
   return {
     props: {
-      data: { query, queryParams, docType, pageData },
+      data: { docType, pageData },
     },
   }
 }

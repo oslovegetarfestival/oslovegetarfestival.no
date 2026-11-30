@@ -60,7 +60,7 @@ export default Page
 // Get data for this particular page
 export const getStaticProps = async () => {
   const query = `*[_type == 'greenEvents' && slug.current == '/gront-arrangement/forside'][0]`
-  const result = await await sanityClient.fetch(query)
+  const result = await sanityClient.fetch(query)
   return {
     props: {
       page: result,

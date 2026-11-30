@@ -40,7 +40,7 @@ export const Slideshow: React.FC<Props> = ({ data }) => {
             prevSlideMessage: "Forrige bilde",
             nextSlideMessage: "Neste bilde",
           }}
-          loop={true}
+          rewind={true} // "loop" doesn't work together with cssMode
           cssMode={true}
           keyboard={true}
           modules={[Pagination, Keyboard, Navigation]}
