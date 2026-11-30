@@ -59,29 +59,25 @@ const Page: NextPage<Props> = ({ page = {}, foodProviders = {} }) => {
 
       <HeaderGreenEvents />
 
-      <main
-        id="main"
-        tabIndex={-1}
-        data-animate-in
-        key={router.asPath}
-        style={{ paddingBottom: "60px" }}
-      >
-        <Section verticalPadding="large" noPadding="top">
-          <h1 className="page-title">{page?.title}</h1>
-          <p className="lead">{page?.intro}</p>
-        </Section>
+      <main id="main" tabIndex={-1} data-animate-in key={router.asPath}>
+        <div style={{ paddingBottom: "60px" }}>
+          <Section verticalPadding="large" noPadding="top">
+            <h1 className="page-title">{page?.title}</h1>
+            <p className="lead">{page?.intro}</p>
+          </Section>
 
-        <Section width="medium">
-          <SanityImageWrap
-            image={page?.image}
-            isFeaturedImage
-            loading="eager"
-          />
-        </Section>
+          <Section width="medium">
+            <SanityImageWrap
+              image={page?.image}
+              isFeaturedImage
+              loading="eager"
+            />
+          </Section>
 
-        {page?.contentBlocks?.map((module: any) => (
-          <SanityBlockModule data={module} key={module._key} />
-        ))}
+          {page?.contentBlocks?.map((module: any) => (
+            <SanityBlockModule data={module} key={module._key} />
+          ))}
+        </div>
 
         <Section width="large">
           <Block bottom="2">
