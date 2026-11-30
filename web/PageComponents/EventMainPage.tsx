@@ -175,6 +175,7 @@ const EventMainPage: NextPage<Props> = ({ page = {} }) => {
                       color={currentFilter === value ? "orange" : "blueberry"}
                       size="small"
                       isArrow={false}
+                      isPressed={currentFilter === value}
                       onClick={() => handleFilterClick(value)}
                     >
                       {label}

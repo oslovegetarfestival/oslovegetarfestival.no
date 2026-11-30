@@ -5,6 +5,27 @@ body {
   min-width: 320px;
   vertical-align: baseline;
   position: relative;
+  overflow-wrap: break-word;
+}
+
+// Skip link - hidden until it gets keyboard focus
+.skip-link {
+  position: fixed;
+  top: var(--spacing-2);
+  left: var(--spacing-2);
+  z-index: 100;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--color-blueberry);
+  color: white;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+main:focus {
+  outline: none;
 }
 
 // Default link reset
@@ -191,4 +212,16 @@ svg {
 
 [data-animation-order="9"] {
   animation-delay: 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

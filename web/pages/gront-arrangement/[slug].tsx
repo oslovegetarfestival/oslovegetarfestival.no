@@ -20,9 +20,15 @@ const Page: NextPage<Props> = ({ page = {} }) => {
     <>
       <Seo page={page} customSiteName="Grønnere mat på arrangementer" />
 
+      <a href="#main" className="skip-link">
+        Hopp til innhold
+      </a>
+
       <HeaderGreenEvents />
 
       <main
+        id="main"
+        tabIndex={-1}
         data-animate-in
         key={router.asPath}
         style={{ paddingBottom: "60px" }}

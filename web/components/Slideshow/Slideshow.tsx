@@ -1,7 +1,8 @@
 import React from "react"
 import { Swiper, SwiperSlide } from "swiper/react"
-import { Pagination, Keyboard, Navigation } from "swiper/modules"
+import { A11y, Pagination, Keyboard, Navigation } from "swiper/modules"
 import "swiper/css"
+import "swiper/css/a11y"
 import "swiper/css/navigation"
 import "swiper/css/pagination"
 
@@ -39,11 +40,15 @@ export const Slideshow: React.FC<Props> = ({ data }) => {
           a11y={{
             prevSlideMessage: "Forrige bilde",
             nextSlideMessage: "Neste bilde",
+            firstSlideMessage: "Dette er første bilde",
+            lastSlideMessage: "Dette er siste bilde",
+            paginationBulletMessage: "Gå til bilde {{index}}",
+            slideLabelMessage: "Bilde {{index}} av {{slidesLength}}",
           }}
           rewind={true} // "loop" doesn't work together with cssMode
           cssMode={true}
           keyboard={true}
-          modules={[Pagination, Keyboard, Navigation]}
+          modules={[A11y, Pagination, Keyboard, Navigation]}
           className={styles.slideshow}
         >
           {data?.images?.map((image, index) => (

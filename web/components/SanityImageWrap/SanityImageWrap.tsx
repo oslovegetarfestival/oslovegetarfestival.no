@@ -88,8 +88,11 @@ export const SanityImageWrap = ({
     isFeaturedImage ? styles["imageCredit"] : styles["figcaption"],
   )
 
+  const hasCaption = !isHideCaption && image?.caption
+  const Wrap = hasCaption ? "figure" : "picture"
+
   return (
-    <picture className={pictureClass}>
+    <Wrap className={pictureClass}>
       <SanityImage
         baseUrl={`https://cdn.sanity.io/images/${sanityConfig.projectId}/${sanityConfig.dataset}/`}
         id={imageId}
@@ -104,11 +107,9 @@ export const SanityImageWrap = ({
         alt={image?.altText ?? ""}
         {...(loading === "eager" && { fetchPriority: "high" })}
       />
-      {!isHideCaption && image?.caption && (
-        <figcaption aria-hidden="true" className={captionClass}>
-          {image?.caption}
-        </figcaption>
+      {hasCaption && (
+        <figcaption className={captionClass}>{image.caption}</figcaption>
       )}
-    </picture>
+    </Wrap>
   )
 }

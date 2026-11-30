@@ -38,7 +38,7 @@ const groupFoodProviderByType = (data: FoodProvider[]) => {
       }
       return result
     },
-    []
+    [],
   )
   return grouped
 }
@@ -53,9 +53,15 @@ const Page: NextPage<Props> = ({ page = {}, foodProviders = {} }) => {
     <>
       <Seo page={page} customSiteName="Grønnere mat på arrangementer" />
 
+      <a href="#main" className="skip-link">
+        Hopp til innhold
+      </a>
+
       <HeaderGreenEvents />
 
       <main
+        id="main"
+        tabIndex={-1}
         data-animate-in
         key={router.asPath}
         style={{ paddingBottom: "60px" }}
@@ -76,32 +82,37 @@ const Page: NextPage<Props> = ({ page = {}, foodProviders = {} }) => {
         {page?.contentBlocks?.map((module: any) => (
           <SanityBlockModule data={module} key={module._key} />
         ))}
-      </main>
 
-      <Section width="large">
-        <Block bottom="2">
-          <p className="font-strike">Hopp til: </p>
-        </Block>
-        <Flex align="center" gap="small" wrap>
-          {groupedByType?.map(({ title }) => (
-            <Button size="small" isArrow={false} key={title} link={`#${title}`}>
-              {title}
-            </Button>
-          ))}
-        </Flex>
-      </Section>
-
-      {groupedByType?.map(({ title, items }: FoodProvider) => (
-        <Section width="large" verticalPadding="large" key={title}>
-          <Flow>
-            <h2 className="sticky-section-header" id={title}>
-              {title}
-            </h2>
-
-            <Card data={items} isSplit />
-          </Flow>
+        <Section width="large">
+          <Block bottom="2">
+            <p className="font-strike">Hopp til: </p>
+          </Block>
+          <Flex align="center" gap="small" wrap>
+            {groupedByType?.map(({ title }) => (
+              <Button
+                size="small"
+                isArrow={false}
+                key={title}
+                link={`#${title}`}
+              >
+                {title}
+              </Button>
+            ))}
+          </Flex>
         </Section>
-      ))}
+
+        {groupedByType?.map(({ title, items }: FoodProvider) => (
+          <Section width="large" verticalPadding="large" key={title}>
+            <Flow>
+              <h2 className="sticky-section-header" id={title}>
+                {title}
+              </h2>
+
+              <Card data={items} isSplit />
+            </Flow>
+          </Section>
+        ))}
+      </main>
 
       <FooterGreenEvents />
     </>

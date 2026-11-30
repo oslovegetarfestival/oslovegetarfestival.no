@@ -57,6 +57,7 @@ export const Header = ({ isFrontpage }: Props) => {
 
           <nav
             className={styles.menu}
+            aria-label="Hovedmeny"
             style={{ display: isMobileMenuOpen ? "block" : undefined }}
           >
             <ul className={styles.menuList}>
@@ -119,6 +120,7 @@ export const Header = ({ isFrontpage }: Props) => {
               size="medium"
               color="blueberry"
               isArrow={false}
+              isExpanded={isMobileMenuOpen}
               onClick={() => {
                 setIsMobileMenuOpen(!isMobileMenuOpen)
               }}

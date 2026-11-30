@@ -76,6 +76,11 @@ $breakpoint: 750px;
   }
 }
 
+.title {
+  font: inherit;
+  line-height: inherit;
+}
+
 .date {
   font-size: 2.1rem;
   line-height: 1.2;

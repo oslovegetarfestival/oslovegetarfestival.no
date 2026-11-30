@@ -23,10 +23,12 @@ export const SponsorBlock = ({ data }: Props) => {
         <Flex justify="center" align="center" gap="small" wrap>
           {data?.sponsors?.map(
             ({
+              title,
               image,
               url = "#",
               _key,
             }: {
+              title?: string
               image: {
                 altText?: string
                 asset: {
@@ -38,7 +40,7 @@ export const SponsorBlock = ({ data }: Props) => {
             }) => (
               <a href={url} key={_key} className={styles.imageWrap}>
                 <SanityImageWrap
-                  image={image}
+                  image={{ ...image, altText: image?.altText || title }}
                   isRoundCorners={false}
                   width={300}
                   fill="contain"

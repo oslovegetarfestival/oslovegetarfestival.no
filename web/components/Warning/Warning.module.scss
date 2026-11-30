@@ -8,9 +8,10 @@
   text-wrap: balance;
 
   @media (max-width: 800px) {
-    margin-left: -50px;
-    margin-right: -50px;
-    padding-left: 50px;
-    padding-right: 50px;
+    margin-left: calc(var(--page-gutter) * -1);
+    margin-right: calc(var(--page-gutter) * -1);
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+    border-radius: 0;
   }
 }

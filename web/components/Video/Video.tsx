@@ -12,6 +12,7 @@ export const Video = ({ id, isAutoplay = false }: Props) => {
 
   useEffect(() => {
     if (isInView || !isAutoplay) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const options = {
       rootMargin: "0px",
@@ -39,15 +40,16 @@ export const Video = ({ id, isAutoplay = false }: Props) => {
   return (
     <div className={styles.wrap}>
       {/* Note: Autoplay will only work if video is by default set to mute */}
+      {/* Note: Keep the player controls, autoplaying video must be possible to pause (WCAG 2.2.2) */}
       {/* Note: Loop only works if we've defined a playlist */}
       <iframe
         className={styles.video}
         src={`https://www.youtube-nocookie.com/embed/${id}?rel=0${
           isInView
-            ? `&autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&disablekb=1`
+            ? `&autoplay=1&mute=1&loop=1&playlist=${id}`
             : ""
         }`}
-        title="YouTube video player"
+        title="Video fra YouTube"
         allow="encrypted-media"
         allowFullScreen
         ref={videoRef}
