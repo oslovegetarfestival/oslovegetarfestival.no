@@ -40,10 +40,10 @@ export const FrontpageHero = () => {
         <picture>
           <source
             media="(min-width: 750px)"
-            srcSet="/frontpage-hero-2026.webp"
+            srcSet="/frontpage-hero-2026.png"
           />
           <img
-            src="/frontpage-hero-mobile-2026.webp"
+            src="/frontpage-hero-mobile-2026.png"
             alt="Pure food. Pure energy."
             fetchPriority="high"
           />
