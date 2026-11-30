@@ -3,7 +3,8 @@ import Link from "next/link"
 import { Flow } from "components/Layout"
 
 import styles from "./Card.module.scss"
-import { startAndEndTime, weekDayAndStartEndTime } from "utils/date"
+import { fullDate, startAndEndTime } from "utils/date"
+import { weekDayAndStartEndTime } from "utils/date"
 import { SanityImageWrap } from "components/SanityImageWrap"
 import classNames from "classnames"
 
@@ -63,6 +64,10 @@ const createEventDate = ({ type, item }: EventDateProps) => {
       startDate: item?.startDateTime,
       endDate: item?.endDateTime,
     })
+  }
+
+  if (type === "news") {
+    return fullDate(item?.publishedDate || "")
   }
 
   return ""
