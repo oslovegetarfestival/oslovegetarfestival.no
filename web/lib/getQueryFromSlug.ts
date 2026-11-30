@@ -1,6 +1,7 @@
 // Based on https://www.simeongriggs.dev/nextjs-sanity-slug-patterns
 
 import {
+  cardFragment,
   contentBlocksFragment,
   docFragment,
   imageFragment,
@@ -11,18 +12,18 @@ export const getQueryFromSlug = (slugArray = []) => {
   const sanityQuery = {
     frontPage: `*[_id == "frontPage"][0] {
       ${docFragment},
-      "promotedEvents": promotedEvents[]->{..., ${imageFragment}},
-      "promotedNews": promotedNews[]->{..., ${imageFragment}},
-      "promotedExhibitors": promotedExhibitors[]->{..., ${imageFragment}}
+      "promotedEvents": promotedEvents[]->{${cardFragment}},
+      "promotedNews": promotedNews[]->{${cardFragment}},
+      "promotedExhibitors": promotedExhibitors[]->{${cardFragment}}
     }`,
     genericPage: `*[_type == "page" && slug.current == $slug][0] { ${docFragment} }`,
     eventMain: `*[_type == "page" && slug.current == $slug][0] {
       ${docFragment},
       "items": *[_type == "event" && startDateTime > "2025-04-01"] | order(startDateTime) {
-        ..., location->{title}, ${imageFragment}
+        ${cardFragment}, location->{title}
       },
       "highlightedEvents": *[_id == "eventHighlight"][0].highlightedEvents[]->{
-        ..., location->{title}, ${imageFragment}
+        ${cardFragment}, location->{title}
       }
     }`,
     event: `*[_type == "event" && slug.current == $slug][0] {
@@ -32,7 +33,7 @@ export const getQueryFromSlug = (slugArray = []) => {
     exhibitorMain: `*[_type == "page" && slug.current == $slug][0] {
       ${docFragment},
       "items": *[_type == "exhibitor"] | order(title) {
-        ..., ...type->{"type": title}, ${imageFragment}
+        ${cardFragment}, ...type->{"type": title}
       }
     }`,
     exhibitor: `*[_type == "exhibitor" && slug.current == $slug][0] {
@@ -41,7 +42,7 @@ export const getQueryFromSlug = (slugArray = []) => {
     }`,
     newsMain: `*[_type == "page" && slug.current == $slug][0] {
       ${docFragment},
-      "items": *[_type == "news"] | order(_createdAt desc) { ..., ${imageFragment} }
+      "items": *[_type == "news"] | order(_createdAt desc) { ${cardFragment} }
     }`,
     news: `*[_type == "news" && slug.current == $slug][0] { ${docFragment} }`,
   }

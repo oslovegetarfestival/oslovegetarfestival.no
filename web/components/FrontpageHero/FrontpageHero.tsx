@@ -35,15 +35,19 @@ export const FrontpageHero = () => {
         </div>
       </Section>
 
+      {/* Only the image matching the screen size is downloaded */}
       <div className={styles.heroImage}>
-        <img src="/frontpage-hero-2026.png" alt="Pure food. Pure energy." />
-      </div>
-
-      <div className={styles.heroImageMobile}>
-        <img
-          src="/frontpage-hero-mobile-2026.png"
-          alt="Pure food. Pure energy."
-        />
+        <picture>
+          <source
+            media="(min-width: 750px)"
+            srcSet="/frontpage-hero-2026.webp"
+          />
+          <img
+            src="/frontpage-hero-mobile-2026.webp"
+            alt="Pure food. Pure energy."
+            fetchPriority="high"
+          />
+        </picture>
       </div>
     </div>
   )

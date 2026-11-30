@@ -18,20 +18,6 @@ $breakpoint: 750px;
 
 
 .heroImage {
-  flex: 1;
-  position: relative;
-
-  img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-}
-
-.heroImageMobile {
   position: absolute;
   top: -50px;
   right: -75px;
@@ -41,12 +27,25 @@ $breakpoint: 750px;
     right: -160px;
   }
 
-  @media (min-width: calc($breakpoint )) {
-    display: none;
-  }
-
   img {
     max-width: 666px;
+  }
+
+  @media (min-width: $breakpoint) {
+    flex: 1;
+    position: relative;
+    top: auto;
+    right: auto;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
   }
 }
 
