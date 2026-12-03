@@ -28,31 +28,14 @@ export const FrontpageHero = () => {
             Kjøp billett
           </Button>
         </Block>
-
-        {/* Mobile replaces the hero image with text */}
-        <p className={styles.heroTagline}>
-          <span>Back</span>
-          <span>to</span>
-          <span>the</span>
-          <span>roots</span>
-        </p>
       </Section>
 
-      {/* Desktop only: mobile matches no source and gets an empty placeholder, so nothing is downloaded */}
+      {/* Beside the text on desktop, below it on mobile */}
       <div className={styles.heroImage}>
         <picture>
-          <source
-            media="(min-width: 750px)"
-            type="image/avif"
-            srcSet="/frontpage-hero-2027.avif"
-          />
-          <source
-            media="(min-width: 750px)"
-            type="image/webp"
-            srcSet="/frontpage-hero-2027.webp"
-          />
+          <source type="image/avif" srcSet="/frontpage-hero-2027.avif" />
           <img
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            src="/frontpage-hero-2027.webp"
             alt="Back to the roots"
             width={840}
             height={1227}

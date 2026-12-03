@@ -18,10 +18,18 @@ $breakpoint: 750px;
 
 
 .heroImage {
-  display: none;
+  padding: 0 var(--page-gutter);
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: 0 auto;
+  }
 
   @media (min-width: $breakpoint) {
-    display: block;
+    padding: 0;
     flex: 1;
     position: relative;
 
@@ -37,22 +45,6 @@ $breakpoint: 750px;
   }
 }
 
-
-.heroTagline {
-  font-size: 64px;
-  font-weight: 500;
-  line-height: 1;
-  text-transform: uppercase;
-  margin-top: var(--spacing-6);
-
-  span {
-    display: block;
-  }
-
-  @media (min-width: $breakpoint) {
-    display: none;
-  }
-}
 
 .logo {
   line-height: 0.9;
