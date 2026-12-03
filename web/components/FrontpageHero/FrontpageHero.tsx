@@ -32,13 +32,16 @@ export const FrontpageHero = () => {
 
       {/* Beside the text on desktop, below it on mobile */}
       <div className={styles.heroImage}>
-        <img
-          src="/frontpage-hero-2027.svg"
-          alt="Back to the roots"
-          width={431}
-          height={628}
-          fetchPriority="high"
-        />
+        <picture>
+          <source type="image/avif" srcSet="/frontpage-hero-2027.avif" />
+          <img
+            src="/frontpage-hero-2027.webp"
+            alt="Back to the roots"
+            width={840}
+            height={1227}
+            fetchPriority="high"
+          />
+        </picture>
       </div>
     </div>
   )
