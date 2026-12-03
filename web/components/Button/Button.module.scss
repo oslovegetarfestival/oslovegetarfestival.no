@@ -105,13 +105,14 @@
 }
 
 // Size
+// Gitan Latn sits low in its line box, so shift 0.1em of padding from top to bottom
 .size--small {
-  padding: var(--spacing-1) var(--spacing-3);
+  padding: calc(var(--spacing-1) - 0.1em) var(--spacing-3) calc(var(--spacing-1) + 0.1em);
   font-size: 0.9rem;
 }
 
 .size--medium {
-  padding: var(--spacing-1) var(--spacing-5);
+  padding: calc(var(--spacing-1) - 0.1em) var(--spacing-5) calc(var(--spacing-1) + 0.1em);
   font-size: 1.2rem;
 
   @media (max-width: 500px) {
@@ -120,6 +121,6 @@
 }
 
 .size--large {
-  padding: var(--spacing-1) var(--spacing-5);
+  padding: calc(var(--spacing-1) - 0.1em) var(--spacing-5) calc(var(--spacing-1) + 0.1em);
   font-size: 1.5rem;
 }
