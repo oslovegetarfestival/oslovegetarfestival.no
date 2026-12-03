@@ -4,7 +4,15 @@ export default class MyDocument extends Document {
   render() {
     return (
       <Html lang="no">
-        <Head />
+        <Head>
+          <link
+            rel="preload"
+            href="/fonts/GitanLatnVFWeb-Ups.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin=""
+          />
+        </Head>
         <body>
           <Main />
           <NextScript />

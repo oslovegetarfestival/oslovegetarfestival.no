@@ -1,6 +1,6 @@
 .button {
   display: inline-block;
-  font-family: "Canela";
+  font-family: "Gitan Latn", sans-serif;
   font-weight: 500;
   border: none;
   transition: background-color 0.3s ease, filter 0.3s ease;
@@ -82,6 +82,18 @@
   }
 }
 
+.color--pink {
+  background-color: var(--color-dragonfruit-bright);
+  color: var(--color-forest);
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &:hover,
+  &:focus {
+    filter: brightness(1.1);
+  }
+}
+
 .color--blueberry {
   background-color: var(--color-blueberry);
   color: var(--color-ikaffe);
@@ -95,19 +107,19 @@
 // Size
 .size--small {
   padding: var(--spacing-1) var(--spacing-3);
-  font-size: 1.2rem;
+  font-size: 0.9rem;
 }
 
 .size--medium {
   padding: var(--spacing-1) var(--spacing-5);
-  font-size: 1.6rem;
+  font-size: 1.2rem;
 
   @media (max-width: 500px) {
-    font-size: 1.4rem;
+    font-size: 1.05rem;
   }
 }
 
 .size--large {
   padding: var(--spacing-1) var(--spacing-5);
-  font-size: 2rem;
+  font-size: 1.5rem;
 }

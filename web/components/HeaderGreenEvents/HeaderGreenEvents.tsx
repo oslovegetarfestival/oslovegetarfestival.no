@@ -38,7 +38,7 @@ export const HeaderGreenEvents = ({ isFrontpage }: Props) => {
   )
 
   return (
-    <header>
+    <header data-theme="green-events">
       <Section width="full" verticalPadding="small">
         {!isFrontpage && (
           <img

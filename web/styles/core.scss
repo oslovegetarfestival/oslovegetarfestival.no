@@ -1,7 +1,7 @@
 // Globals
 body {
-  background: var(--color-ikaffe);
-  color: var(--color-blueberry);
+  background: var(--color-oatmilk);
+  color: var(--color-new-green);
   min-width: 320px;
   vertical-align: baseline;
   position: relative;
@@ -15,7 +15,7 @@ body {
   left: var(--spacing-2);
   z-index: 100;
   padding: var(--spacing-3) var(--spacing-4);
-  background: var(--color-blueberry);
+  background: var(--color-new-green);
   color: white;
   transform: translateY(-200%);
 
@@ -42,9 +42,9 @@ a {
 
 // Re-enable link style
 .link {
-  border-bottom: 2px solid var(--color-blueberry);
+  border-bottom: 2px solid var(--color-new-green);
   cursor: pointer;
-  background: linear-gradient(0deg, var(--color-blueberry), var(--color-blueberry)) no-repeat right bottom / 0 2px;
+  background: linear-gradient(0deg, var(--color-new-green), var(--color-new-green)) no-repeat right bottom / 0 2px;
   transition: background-size 350ms;
   font-weight: 500;
 
@@ -115,7 +115,7 @@ svg {
 }
 
 .sticky-section-header {
-  background-color: var(--color-ikaffe);
+  background-color: var(--color-oatmilk);
   padding: var(--spacing-4) 0;
   position: sticky;
   top: 0;
@@ -124,6 +124,25 @@ svg {
 
   &:first-letter {
     text-transform: uppercase;
+  }
+}
+
+// Grønt arrangement pages keep the previous colors
+body:has([data-theme="green-events"]) {
+  background: var(--color-ikaffe);
+  color: var(--color-blueberry);
+
+  .skip-link {
+    background: var(--color-blueberry);
+  }
+
+  .link:not(.link--white) {
+    border-bottom-color: var(--color-blueberry);
+    background-image: linear-gradient(0deg, var(--color-blueberry), var(--color-blueberry));
+  }
+
+  .sticky-section-header {
+    background-color: var(--color-ikaffe);
   }
 }
 

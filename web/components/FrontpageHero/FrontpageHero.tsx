@@ -24,27 +24,38 @@ export const FrontpageHero = () => {
         </div>
 
         <Block top="7">
-          <Button size="large" color="celery" link="/billett">
+          <Button size="large" color="pink" link="/billett">
             Kjøp billett
           </Button>
         </Block>
 
-        <div className={styles.heroTagline}>
-          <div>Pure food.</div>
-          <div>Pure energy.</div>
-        </div>
+        {/* Mobile replaces the hero image with text */}
+        <p className={styles.heroTagline}>
+          <span>Back</span>
+          <span>to</span>
+          <span>the</span>
+          <span>roots</span>
+        </p>
       </Section>
 
-      {/* Only the image matching the screen size is downloaded */}
+      {/* Desktop only: mobile matches no source and gets an empty placeholder, so nothing is downloaded */}
       <div className={styles.heroImage}>
         <picture>
           <source
             media="(min-width: 750px)"
-            srcSet="/frontpage-hero-2026.png"
+            type="image/avif"
+            srcSet="/frontpage-hero-2027.avif"
+          />
+          <source
+            media="(min-width: 750px)"
+            type="image/webp"
+            srcSet="/frontpage-hero-2027.webp"
           />
           <img
-            src="/frontpage-hero-mobile-2026.png"
-            alt="Pure food. Pure energy."
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Back to the roots"
+            width={840}
+            height={1227}
             fetchPriority="high"
           />
         </picture>
