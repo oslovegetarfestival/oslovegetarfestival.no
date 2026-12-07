@@ -22,7 +22,7 @@ const NewsPage: NextPage<Props> = ({ page = {} }) => {
         </Block>
         <Block bottom="2">
           <p className="meta-details">
-            Publisert: {fullDate(page?.publishedDate)}
+            <span>Publisert: {fullDate(page?.publishedDate)}</span>
           </p>
         </Block>
 

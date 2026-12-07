@@ -107,11 +107,21 @@ svg {
 
 // Date and location
 .meta-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
   text-align: center;
   font-weight: 500;
-  color: var(--color-cherry);
+  color: var(--color-new-green);
   text-transform: uppercase;
   font-size: 80%;
+
+  // Each line gets its own pink highlight
+  span {
+    padding: 0 var(--spacing-1);
+    background-color: var(--color-dragonfruit);
+  }
 }
 
 .sticky-section-header {

@@ -22,5 +22,13 @@
 .subTitle {
   text-transform: uppercase;
   font-size: 80%;
-  color: var(--color-cherry);
+  color: var(--color-new-green);
+
+  // Pink highlight, like the program dates
+  span {
+    padding: 0 var(--spacing-1);
+    background-color: var(--color-dragonfruit);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 }

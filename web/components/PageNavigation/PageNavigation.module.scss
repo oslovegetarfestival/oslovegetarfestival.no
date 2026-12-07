@@ -22,6 +22,7 @@
 
   :global(.meta-details) {
     text-align: left;
+    align-items: flex-start;
   }
 }
 
@@ -35,5 +36,6 @@
 
   :global(.meta-details) {
     text-align: right;
+    align-items: flex-end;
   }
 }

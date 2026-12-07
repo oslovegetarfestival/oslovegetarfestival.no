@@ -48,12 +48,16 @@ const EventPage: NextPage<Props> = ({ page = {} }) => {
 
         <Block bottom="2">
           <p className="meta-details">
-            {weekDayAndStartEndTime({
-              startDate: currentEvent?.startDateTime,
-              endDate: currentEvent?.endDateTime,
-              isPreliminary: currentEvent?.isPreliminaryTime,
-            })}
-            — {currentEvent?.location?.title}
+            <span>
+              {weekDayAndStartEndTime({
+                startDate: currentEvent?.startDateTime,
+                endDate: currentEvent?.endDateTime,
+                isPreliminary: currentEvent?.isPreliminaryTime,
+              })}
+            </span>
+            {currentEvent?.location?.title && (
+              <span>{currentEvent.location.title}</span>
+            )}
           </p>
         </Block>
 

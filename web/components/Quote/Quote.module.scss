@@ -8,5 +8,13 @@
 
 .author {
   margin-top: var(--spacing-5);
-  color: var(--color-cherry);
+  color: var(--color-new-green);
+
+  // Pink highlight, like the program dates
+  em {
+    padding: 0 var(--spacing-1);
+    background-color: var(--color-dragonfruit);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 }

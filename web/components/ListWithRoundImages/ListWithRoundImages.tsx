@@ -46,7 +46,9 @@ export const ListWithRoundImages = ({ data }: Props) => {
             <h3>{item.title}</h3>
 
             {item.subTitle && (
-              <p className={styles.subTitle}>{item.subTitle}</p>
+              <p className={styles.subTitle}>
+                <span>{item.subTitle}</span>
+              </p>
             )}
 
             <Block top="5">

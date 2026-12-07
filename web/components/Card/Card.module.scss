@@ -139,9 +139,22 @@
 }
 
 .metadata {
-  color: var(--color-cherry);
+  color: var(--color-new-green);
   text-transform: uppercase;
   font-size: 80%;
   font-weight: 500;
-  margin-bottom: var(--spacing-1);
+  margin-bottom: var(--spacing-2);
+
+  // Each line gets its own pink highlight
+  span {
+    display: block;
+    width: fit-content;
+    padding: 0 var(--spacing-1);
+    margin-left: calc(var(--spacing-1) * -1);
+    background-color: var(--color-dragonfruit);
+
+    & + span {
+      margin-top: var(--spacing-1);
+    }
+  }
 }

@@ -114,14 +114,8 @@ export const Card = ({
             <div className={styles.content}>
               {!isHideDate && (
                 <p className={styles.metadata}>
-                  {createEventDate({ type: type, item: item })}
-
-                  {item.location?.title && (
-                    <>
-                      <br />
-                      {item.location?.title}
-                    </>
-                  )}
+                  <span>{createEventDate({ type: type, item: item })}</span>
+                  {item.location?.title && <span>{item.location?.title}</span>}
                 </p>
               )}
               <Flow space="xsmall">
