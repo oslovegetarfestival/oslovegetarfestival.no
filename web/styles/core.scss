@@ -127,25 +127,6 @@ svg {
   }
 }
 
-// Grønt arrangement pages keep the previous colors
-body:has([data-theme="green-events"]) {
-  background: var(--color-ikaffe);
-  color: var(--color-blueberry);
-
-  .skip-link {
-    background: var(--color-blueberry);
-  }
-
-  .link:not(.link--white) {
-    border-bottom-color: var(--color-blueberry);
-    background-image: linear-gradient(0deg, var(--color-blueberry), var(--color-blueberry));
-  }
-
-  .sticky-section-header {
-    background-color: var(--color-ikaffe);
-  }
-}
-
 // Animations
 @keyframes animate-in-from-bottom {
   0% {

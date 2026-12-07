@@ -31,7 +31,7 @@ export const button = {
         list: [
           { title: "Grønn", value: "green" },
           { title: "Oransje", value: "orange" },
-          { title: "Blå", value: "blueberry" },
+          { title: "Ny grønn", value: "blueberry" },
           { title: "Rosa", value: "pink" },
         ],
       },

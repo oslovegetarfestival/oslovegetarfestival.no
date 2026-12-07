@@ -38,7 +38,7 @@ export const HeaderGreenEvents = ({ isFrontpage }: Props) => {
   )
 
   return (
-    <header data-theme="green-events">
+    <header>
       <Section width="full" verticalPadding="small">
         {!isFrontpage && (
           <img
@@ -111,7 +111,7 @@ export const HeaderGreenEvents = ({ isFrontpage }: Props) => {
           <div className={styles.mobileToggle}>
             <Button
               size="medium"
-              color="blueberry"
+              color="new-green"
               isArrow={false}
               onClick={() => {
                 setIsMobileMenuOpen(!isMobileMenuOpen)
