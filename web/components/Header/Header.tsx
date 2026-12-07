@@ -118,7 +118,7 @@ export const Header = ({ isFrontpage }: Props) => {
           <div className={styles.mobileToggle}>
             <Button
               size="medium"
-              color="blueberry"
+              color="new-green"
               isArrow={false}
               isExpanded={isMobileMenuOpen}
               onClick={() => {
