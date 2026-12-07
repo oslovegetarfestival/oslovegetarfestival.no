@@ -108,7 +108,7 @@ export const Header = ({ isFrontpage }: Props) => {
                 data-animate-in
                 data-animation-order="7"
               >
-                <Button color="celery" size="small" link="/billett">
+                <Button color="pink" size="small" link="/billett">
                   Kjøp billett
                 </Button>
               </li>
@@ -118,7 +118,7 @@ export const Header = ({ isFrontpage }: Props) => {
           <div className={styles.mobileToggle}>
             <Button
               size="medium"
-              color="blueberry"
+              color="new-green"
               isArrow={false}
               isExpanded={isMobileMenuOpen}
               onClick={() => {

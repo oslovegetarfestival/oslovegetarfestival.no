@@ -69,13 +69,14 @@ $breakpoint: 1250px;
 
 .menuItem {
   margin-right: 1.2rem;
-  font-family: "Canela";
-  font-size: 150%;
+  font-family: "Gitan Latn", sans-serif;
+  font-size: 110%;
+  white-space: nowrap;
 
   @media (max-width: $breakpoint) {
     margin-right: 0;
     margin-bottom: var(--spacing-4);
-    font-size: 150%;
+    font-size: 120%;
   }
 
   &:last-child {
@@ -103,7 +104,7 @@ $breakpoint: 1250px;
     bottom: 0;
     left: 0;
     z-index: 9;
-    background: var(--color-ikaffe);
+    background: var(--color-oatmilk);
     overflow-y: scroll;
   }
 }

@@ -11,6 +11,7 @@ type Page = {
     current: string
   }
   startDateTime?: string
+  isPreliminaryTime?: boolean
 }
 
 type Props = {
@@ -27,9 +28,12 @@ export const PageNavigation = ({ previous, next }: Props) => {
             <Link href={previous?.slug?.current} className={styles.previous}>
               {previous?.startDateTime && (
                 <p className="meta-details">
-                  {weekDayAndStartEndTime({
-                    startDate: previous.startDateTime,
-                  })}
+                  <span>
+                    {weekDayAndStartEndTime({
+                      startDate: previous.startDateTime,
+                      isPreliminary: previous.isPreliminaryTime,
+                    })}
+                  </span>
                 </p>
               )}
               <p>{previous?.title}</p>
@@ -43,9 +47,12 @@ export const PageNavigation = ({ previous, next }: Props) => {
             <Link href={next?.slug?.current} className={styles.next}>
               {next?.startDateTime && (
                 <p className="meta-details">
-                  {weekDayAndStartEndTime({
-                    startDate: next?.startDateTime,
-                  })}
+                  <span>
+                    {weekDayAndStartEndTime({
+                      startDate: next?.startDateTime,
+                      isPreliminary: next?.isPreliminaryTime,
+                    })}
+                  </span>
                 </p>
               )}
               <p>{next?.title}</p>

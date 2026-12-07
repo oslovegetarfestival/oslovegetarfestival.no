@@ -26,7 +26,7 @@ export const Footer = () => {
                   Mer om festivalen
                 </Link>
               </p>
-              <Button color="orange" link="/billett">
+              <Button color="pink" link="/billett">
                 Kjøp billett
               </Button>
             </Flow>

@@ -24,27 +24,21 @@ export const FrontpageHero = () => {
         </div>
 
         <Block top="7">
-          <Button size="large" color="celery" link="/billett">
+          <Button size="large" color="pink" link="/billett">
             Kjøp billett
           </Button>
         </Block>
-
-        <div className={styles.heroTagline}>
-          <div>Pure food.</div>
-          <div>Pure energy.</div>
-        </div>
       </Section>
 
-      {/* Only the image matching the screen size is downloaded */}
+      {/* Beside the text on desktop, below it on mobile */}
       <div className={styles.heroImage}>
         <picture>
-          <source
-            media="(min-width: 750px)"
-            srcSet="/frontpage-hero-2026.png"
-          />
+          <source type="image/avif" srcSet="/frontpage-hero-2027.avif" />
           <img
-            src="/frontpage-hero-mobile-2026.png"
-            alt="Pure food. Pure energy."
+            src="/frontpage-hero-2027.webp"
+            alt="Back to the roots"
+            width={840}
+            height={1227}
             fetchPriority="high"
           />
         </picture>

@@ -26,6 +26,14 @@ export const event = {
       type: "datetime",
     },
     {
+      name: "isPreliminaryTime",
+      title: "Foreløpig tidspunkt",
+      description:
+        'Kryss av hvis tidspunktet ikke er bekreftet ennå. Nettsiden viser da "(foreløpig)" etter klokkeslettet.',
+      type: "boolean",
+      initialValue: false,
+    },
+    {
       name: "eventType",
       title: "Type arrangement",
       description: "Hva slags type arrangement. Feks: Kokkekurs",
@@ -55,9 +63,15 @@ export const event = {
     select: {
       title: "title",
       startTime: "startDateTime",
+      isPreliminaryTime: "isPreliminaryTime",
       imageAsset: "image",
     },
-    prepare({ title = "", startTime = "", imageAsset = {} }) {
+    prepare({
+      title = "",
+      startTime = "",
+      isPreliminaryTime = false,
+      imageAsset = {},
+    }) {
       const dateOptions = {
         weekday: "long",
         month: "long",
@@ -73,7 +87,9 @@ export const event = {
 
       return {
         title,
-        subtitle: `${localeStartUppercase}, kl ${localeTime}`,
+        subtitle: `${localeStartUppercase}, kl ${localeTime}${
+          isPreliminaryTime ? " (foreløpig)" : ""
+        }`,
         media: imageAsset,
       };
     },

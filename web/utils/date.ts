@@ -1,7 +1,12 @@
 type DateProps = {
   startDate: string
   endDate?: string
+  isPreliminary?: boolean
 }
+
+// Ex: "kl. 14:30" -> "kl. 14:30 (foreløpig)"
+const withPreliminary = (text: string, isPreliminary?: boolean) =>
+  isPreliminary ? `${text.trimEnd()} (foreløpig)` : text
 
 // Ex: 2023
 export const fullYear = (date: string) => {
@@ -27,7 +32,11 @@ export const fullDate = (date: string) => {
 
 // Show local time
 // Ex: Lørdag kl. 14:30 - 15:00
-export const weekDayAndStartEndTime = ({ startDate, endDate }: DateProps) => {
+export const weekDayAndStartEndTime = ({
+  startDate,
+  endDate,
+  isPreliminary,
+}: DateProps) => {
   // Get weekday
   const startDateObject = new Date(startDate)
   const weekday = startDateObject.toLocaleDateString("no", {
@@ -50,14 +59,21 @@ export const weekDayAndStartEndTime = ({ startDate, endDate }: DateProps) => {
       minute: "2-digit",
       timeZone: "Europe/Oslo",
     })
-    return `${weekday} kl. ${startTime} - ${endTime} `
+    return withPreliminary(
+      `${weekday} kl. ${startTime} - ${endTime} `,
+      isPreliminary,
+    )
   }
 
-  return `${weekday} kl. ${startTime}`
+  return withPreliminary(`${weekday} kl. ${startTime}`, isPreliminary)
 }
 
 // Ex: kl. 14:30 - 15:00
-export const startAndEndTime = ({ startDate, endDate }: DateProps) => {
+export const startAndEndTime = ({
+  startDate,
+  endDate,
+  isPreliminary,
+}: DateProps) => {
   // Get weekday
   const startDateObject = new Date(startDate)
 
@@ -76,10 +92,10 @@ export const startAndEndTime = ({ startDate, endDate }: DateProps) => {
       minute: "2-digit",
       timeZone: "Europe/Oslo",
     })
-    return `kl. ${startTime} - ${endTime} `
+    return withPreliminary(`kl. ${startTime} - ${endTime} `, isPreliminary)
   }
 
-  return `kl. ${startTime}`
+  return withPreliminary(`kl. ${startTime}`, isPreliminary)
 }
 
 // Ex: Lørdag 27. mai

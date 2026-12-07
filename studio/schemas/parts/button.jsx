@@ -25,13 +25,14 @@ export const button = {
       name: "color",
       title: "Bakgrunnsfarge knapp",
       description:
-        "Vanlig farge er grønn. Bruk den oransje sparsomt, og da kun på veldig viktige knapper som feks 'Kjøp billett'",
+        "Vanlig farge er grønn. Bruk rosa eller oransje sparsomt, og da kun på veldig viktige knapper som feks 'Kjøp billett'",
       type: "string",
       options: {
         list: [
           { title: "Grønn", value: "green" },
           { title: "Oransje", value: "orange" },
-          { title: "Blå", value: "blueberry" },
+          { title: "Ny grønn", value: "blueberry" },
+          { title: "Rosa", value: "pink" },
         ],
       },
     },

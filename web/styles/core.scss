@@ -1,7 +1,7 @@
 // Globals
 body {
-  background: var(--color-ikaffe);
-  color: var(--color-blueberry);
+  background: var(--color-oatmilk);
+  color: var(--color-new-green);
   min-width: 320px;
   vertical-align: baseline;
   position: relative;
@@ -15,7 +15,7 @@ body {
   left: var(--spacing-2);
   z-index: 100;
   padding: var(--spacing-3) var(--spacing-4);
-  background: var(--color-blueberry);
+  background: var(--color-new-green);
   color: white;
   transform: translateY(-200%);
 
@@ -42,9 +42,9 @@ a {
 
 // Re-enable link style
 .link {
-  border-bottom: 2px solid var(--color-blueberry);
+  border-bottom: 2px solid var(--color-new-green);
   cursor: pointer;
-  background: linear-gradient(0deg, var(--color-blueberry), var(--color-blueberry)) no-repeat right bottom / 0 2px;
+  background: linear-gradient(0deg, var(--color-new-green), var(--color-new-green)) no-repeat right bottom / 0 2px;
   transition: background-size 350ms;
   font-weight: 500;
 
@@ -107,15 +107,25 @@ svg {
 
 // Date and location
 .meta-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
   text-align: center;
   font-weight: 500;
-  color: var(--color-cherry);
+  color: var(--color-new-green);
   text-transform: uppercase;
   font-size: 80%;
+
+  // Each line gets its own pink highlight
+  span {
+    padding: 0 var(--spacing-1);
+    background-color: var(--color-highlight);
+  }
 }
 
 .sticky-section-header {
-  background-color: var(--color-ikaffe);
+  background-color: var(--color-oatmilk);
   padding: var(--spacing-4) 0;
   position: sticky;
   top: 0;

@@ -15,56 +15,26 @@ $maxWidth: 1200px;
   font-style: normal;
 }
 
+/************************************************************************************
+The fonts have been licenced from Rosetta Type Foundry: https://rosettatype.com/
+Use and distribution is limited by the fonts EULA: https://rosettatype.com/license
+Please, keep this notice included next to all @font-face rules which use the fonts.
+*************************************************************************************/
+
 @font-face {
   font-display: fallback;
-  font-family: "Jost";
+  font-family: "Gitan Latn";
+  src: url("/fonts/GitanLatnVFWeb-Ups.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: normal;
-  font-weight: 400;
-  src: url("/fonts/jost-v14-latin-regular.eot");
-  src: url("/fonts/jost-v14-latin-regular.eot?#iefix") format("embedded-opentype"),
-    url("/fonts/jost-v14-latin-regular.woff2") format("woff2"),
-    url("/fonts/jost-v14-latin-regular.woff") format("woff");
 }
 
 @font-face {
   font-display: fallback;
-  font-family: "Jost";
+  font-family: "Gitan Latn";
+  src: url("/fonts/GitanLatnVFWeb-Its.woff2") format("woff2");
+  font-weight: 400 800;
   font-style: italic;
-  font-weight: 400;
-  src: url("/fonts/jost-v14-latin-italic.eot");
-  src: url("/fonts/jost-v14-latin-italic.eot?#iefix") format("embedded-opentype"),
-    url("/fonts/jost-v14-latin-italic.woff2") format("woff2"),
-    url("/fonts/jost-v14-latin-italic.woff") format("woff");
-}
-
-@font-face {
-  font-display: fallback;
-  font-family: "Jost";
-  font-style: normal;
-  font-weight: 500;
-  src: url("/fonts/jost-v14-latin-500.eot");
-  src: url("/fonts/jost-v14-latin-500.eot?#iefix") format("embedded-opentype"),
-    url("/fonts/jost-v14-latin-500.woff2") format("woff2"),
-    url("/fonts/jost-v14-latin-500.woff") format("woff");
-}
-
-@font-face {
-  font-display: fallback;
-  font-family: "Jost";
-  font-style: normal;
-  font-weight: 600;
-  src: url("/fonts/jost-v14-latin-600.eot");
-  src: url("/fonts/jost-v14-latin-600.eot?#iefix") format("embedded-opentype"),
-    url("/fonts/jost-v14-latin-600.woff2") format("woff2"),
-    url("/fonts/jost-v14-latin-600.woff") format("woff");
-}
-
-@font-face {
-  font-family: 'Canela';
-  src: url('/fonts/CanelaCondensed-Regular-Web.woff2') format('woff2'),
-    url('/fonts/CanelaCondensed-Regular-Web.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
 }
 
 html {
@@ -72,7 +42,8 @@ html {
 }
 
 body {
-  font-family: "Jost", sans-serif;
+  font-family: "Gitan Latn", sans-serif;
+  font-kerning: normal;
   line-height: 1.5;
 }
 
@@ -90,15 +61,17 @@ h4,
 
 h1,
 .h1 {
-  @include fluid-type($minWidth, $maxWidth, 46px, 64px);
-  font-family: "Canela";
+  @include fluid-type($minWidth, $maxWidth, 37px, 51px);
+  font-family: "Gitan Latn", sans-serif;
+  font-weight: 500;
   text-wrap: balance;
 }
 
 h2,
 .h2 {
-  @include fluid-type($minWidth, $maxWidth, 38px, 46px);
-  font-family: "Canela";
+  @include fluid-type($minWidth, $maxWidth, 30px, 37px);
+  font-family: "Gitan Latn", sans-serif;
+  font-weight: 500;
   text-wrap: balance;
 }
 
@@ -106,21 +79,21 @@ h3,
 .h3 {
   @include fluid-type($minWidth, $maxWidth, 22px, 26px);
   text-wrap: balance;
-  font-family: "Jost";
+  font-family: "Gitan Latn", sans-serif;
   font-weight: 500;
 }
 
 h4,
 .h4 {
   font-size: 1.2rem;
-  font-family: "Jost";
+  font-family: "Gitan Latn", sans-serif;
 }
 
 h5,
 .h5 {
   @include fluid-type($minWidth, 1000px, 18px, 20px);
   font-weight: normal;
-  font-family: "Jost";
+  font-family: "Gitan Latn", sans-serif;
 }
 
 p {
@@ -131,15 +104,6 @@ p {
   font-family: "Strike";
 }
 
-.font-canela {
-  font-family: "Canela";
-  font-weight: normal;
-}
-
-.font-jost {
-  font-family: "Jost", sans-serif;
-}
-
 .lead {
   @include fluid-type($minWidth, $maxWidth, 22px, 28px);
   text-align: center;
@@ -148,7 +112,7 @@ p {
 }
 
 .page-title {
-  @include fluid-type($minWidth, $maxWidth, 42px, 72px);
+  @include fluid-type($minWidth, $maxWidth, 34px, 58px);
   text-align: center;
   text-wrap: balance;
 }

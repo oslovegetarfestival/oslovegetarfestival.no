@@ -1,6 +1,6 @@
 .button {
   display: inline-block;
-  font-family: "Canela";
+  font-family: "Gitan Latn", sans-serif;
   font-weight: 500;
   border: none;
   transition: background-color 0.3s ease, filter 0.3s ease;
@@ -82,9 +82,33 @@
   }
 }
 
+.color--pink {
+  background-color: var(--color-dragonfruit);
+  color: var(--color-kale);
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &:hover,
+  &:focus {
+    filter: brightness(1.1);
+  }
+}
+
+// Ring keeps the button visible where it floats over the green footer
+.color--new-green {
+  background-color: var(--color-new-green);
+  color: var(--color-oatmilk);
+  box-shadow: 0 0 0 2px var(--color-oatmilk);
+
+  &:hover,
+  &:focus {
+    filter: brightness(1.2);
+  }
+}
+
 .color--blueberry {
-  background-color: var(--color-blueberry);
-  color: var(--color-ikaffe);
+  background-color: var(--color-new-green);
+  color: var(--color-oatmilk);
 
   &:hover,
   &:focus {
@@ -93,21 +117,22 @@
 }
 
 // Size
+// Gitan Latn sits low in its line box, so shift 0.1em of padding from top to bottom
 .size--small {
-  padding: var(--spacing-1) var(--spacing-3);
-  font-size: 1.2rem;
+  padding: calc(var(--spacing-1) - 0.1em) var(--spacing-3) calc(var(--spacing-1) + 0.1em);
+  font-size: 0.9rem;
 }
 
 .size--medium {
-  padding: var(--spacing-1) var(--spacing-5);
-  font-size: 1.6rem;
+  padding: calc(var(--spacing-1) - 0.1em) var(--spacing-5) calc(var(--spacing-1) + 0.1em);
+  font-size: 1.2rem;
 
   @media (max-width: 500px) {
-    font-size: 1.4rem;
+    font-size: 1.05rem;
   }
 }
 
 .size--large {
-  padding: var(--spacing-1) var(--spacing-5);
-  font-size: 2rem;
+  padding: calc(var(--spacing-1) - 0.1em) var(--spacing-5) calc(var(--spacing-1) + 0.1em);
+  font-size: 1.5rem;
 }
