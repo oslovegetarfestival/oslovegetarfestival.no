@@ -28,7 +28,7 @@ export const getQueryFromSlug = (slugArray = []) => {
     }`,
     event: `*[_type == "event" && slug.current == $slug][0] {
       "currentEvent": {..., location->{title}, ${imageFragment}, ${contentBlocksFragment}},
-      "allEvents": *[_type == "event"]{title, startDateTime, slug, _id} | order(startDateTime)
+      "allEvents": *[_type == "event"]{title, startDateTime, isPreliminaryTime, slug, _id} | order(startDateTime)
     }`,
     exhibitorMain: `*[_type == "page" && slug.current == $slug][0] {
       ${docFragment},

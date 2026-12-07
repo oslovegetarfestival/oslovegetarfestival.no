@@ -6,7 +6,7 @@ const imageAsset = `asset->{_id, metadata{dimensions}}`
 export const imageFragment = `image{..., ${imageAsset}}`
 
 // The fields needed to show an item as a card in a list
-export const cardFragment = `_id, title, intro, slug, startDateTime, endDateTime, eventType, ${imageFragment}`
+export const cardFragment = `_id, title, intro, slug, startDateTime, endDateTime, isPreliminaryTime, eventType, ${imageFragment}`
 
 export const contentBlocksFragment = `contentBlocks[]{
   ...,

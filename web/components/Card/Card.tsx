@@ -25,6 +25,7 @@ type Item = {
   }
   startDateTime: string
   endDateTime?: string
+  isPreliminaryTime?: boolean
   publishedDate?: string
   _createdAt: string
   sponsor: boolean
@@ -56,6 +57,7 @@ const createEventDate = ({ type, item }: EventDateProps) => {
     return weekDayAndStartEndTime({
       startDate: item?.startDateTime,
       endDate: item?.endDateTime,
+      isPreliminary: item?.isPreliminaryTime,
     })
   }
 
@@ -63,6 +65,7 @@ const createEventDate = ({ type, item }: EventDateProps) => {
     return startAndEndTime({
       startDate: item?.startDateTime,
       endDate: item?.endDateTime,
+      isPreliminary: item?.isPreliminaryTime,
     })
   }
 

@@ -51,6 +51,7 @@ const EventPage: NextPage<Props> = ({ page = {} }) => {
             {weekDayAndStartEndTime({
               startDate: currentEvent?.startDateTime,
               endDate: currentEvent?.endDateTime,
+              isPreliminary: currentEvent?.isPreliminaryTime,
             })}
             — {currentEvent?.location?.title}
           </p>
