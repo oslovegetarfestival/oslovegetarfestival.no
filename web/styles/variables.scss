@@ -37,6 +37,9 @@
   // 2027 colors
   --color-new-green: #136844;
 
+  // Pink behind dates and labels; pink sections switch it to the stronger pink
+  --color-highlight: var(--color-lychee);
+
 
   // Spacing
   --spacing-1: 4px;
