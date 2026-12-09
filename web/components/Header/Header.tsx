@@ -40,95 +40,97 @@ export const Header = ({ isFrontpage }: Props) => {
   return (
     <header className={styles.header}>
       <Section width="full">
-        <Flex
-          justify={isFrontpage && !isMobileMenuOpen ? "end" : "spaceBetween"}
-          align="start"
-        >
-          {(!isFrontpage || isMobileMenuOpen) && (
-            <p className="h1 font-strike">
-              <Link href="/" className={logoClass} title="Til forsiden">
-                <span>Oslo</span>
-                <span>Vegetar</span>
-                <span>festival</span>
-                <span className={styles.date}>29.-30. mai 2027</span>
-              </Link>
-            </p>
-          )}
-
-          <nav
-            className={styles.menu}
-            aria-label="Hovedmeny"
-            style={{ display: isMobileMenuOpen ? "block" : undefined }}
+        <Section width="large" noPadding="sides">
+          <Flex
+            justify={isFrontpage && !isMobileMenuOpen ? "end" : "spaceBetween"}
+            align="start"
           >
-            <ul className={styles.menuList}>
-              <li
-                className={styles.menuItem}
-                data-animate-in
-                data-animation-order="1"
-              >
-                <Link href="/program">Program</Link>
-              </li>
-              <li
-                className={styles.menuItem}
-                data-animate-in
-                data-animation-order="2"
-              >
-                <Link href="/utstillere">Utstillere</Link>
-              </li>
-              <li
-                className={styles.menuItem}
-                data-animate-in
-                data-animation-order="3"
-              >
-                <Link href="/praktisk-info">Praktisk info</Link>
-              </li>
-              <li
-                className={styles.menuItem}
-                data-animate-in
-                data-animation-order="4"
-              >
-                <Link href="/bli-frivillig">Bli frivillig</Link>
-              </li>
-              <li
-                className={styles.menuItem}
-                data-animate-in
-                data-animation-order="5"
-              >
-                <Link href="/om-oss">Om oss</Link>
-              </li>
-              <li
-                className={styles.menuItem}
-                data-animate-in
-                data-animation-order="6"
-              >
-                <Link href="/english">English</Link>
-              </li>
-              <li
-                className={styles.menuItem}
-                data-animate-in
-                data-animation-order="7"
-              >
-                <Button color="pink" size="small" link="/billett">
-                  Kjøp billett
-                </Button>
-              </li>
-            </ul>
-          </nav>
-          {/* Mobile menu */}
-          <div className={styles.mobileToggle}>
-            <Button
-              size="medium"
-              color="new-green"
-              isArrow={false}
-              isExpanded={isMobileMenuOpen}
-              onClick={() => {
-                setIsMobileMenuOpen(!isMobileMenuOpen)
-              }}
+            {(!isFrontpage || isMobileMenuOpen) && (
+              <p className="h1 font-strike">
+                <Link href="/" className={logoClass} title="Til forsiden">
+                  <span>Oslo</span>
+                  <span>Vegetar</span>
+                  <span>festival</span>
+                  <span className={styles.date}>29.-30. mai 2027</span>
+                </Link>
+              </p>
+            )}
+
+            <nav
+              className={styles.menu}
+              aria-label="Hovedmeny"
+              style={{ display: isMobileMenuOpen ? "block" : undefined }}
             >
-              {isMobileMenuOpen ? "Lukk ✕" : "Meny ☰"}
-            </Button>
-          </div>
-        </Flex>
+              <ul className={styles.menuList}>
+                <li
+                  className={styles.menuItem}
+                  data-animate-in
+                  data-animation-order="1"
+                >
+                  <Link href="/program">Program</Link>
+                </li>
+                <li
+                  className={styles.menuItem}
+                  data-animate-in
+                  data-animation-order="2"
+                >
+                  <Link href="/utstillere">Utstillere</Link>
+                </li>
+                <li
+                  className={styles.menuItem}
+                  data-animate-in
+                  data-animation-order="3"
+                >
+                  <Link href="/praktisk-info">Praktisk info</Link>
+                </li>
+                <li
+                  className={styles.menuItem}
+                  data-animate-in
+                  data-animation-order="4"
+                >
+                  <Link href="/bli-frivillig">Bli frivillig</Link>
+                </li>
+                <li
+                  className={styles.menuItem}
+                  data-animate-in
+                  data-animation-order="5"
+                >
+                  <Link href="/om-oss">Om oss</Link>
+                </li>
+                <li
+                  className={styles.menuItem}
+                  data-animate-in
+                  data-animation-order="6"
+                >
+                  <Link href="/english">English</Link>
+                </li>
+                <li
+                  className={styles.menuItem}
+                  data-animate-in
+                  data-animation-order="7"
+                >
+                  <Button color="pink" size="small" link="/billett">
+                    Kjøp billett
+                  </Button>
+                </li>
+              </ul>
+            </nav>
+            {/* Mobile menu */}
+            <div className={styles.mobileToggle}>
+              <Button
+                size="medium"
+                color="new-green"
+                isArrow={false}
+                isExpanded={isMobileMenuOpen}
+                onClick={() => {
+                  setIsMobileMenuOpen(!isMobileMenuOpen)
+                }}
+              >
+                {isMobileMenuOpen ? "Lukk ✕" : "Meny ☰"}
+              </Button>
+            </div>
+          </Flex>
+        </Section>
       </Section>
     </header>
   )

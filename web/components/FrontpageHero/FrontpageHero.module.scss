@@ -4,9 +4,15 @@ $breakpoint: 750px;
   position: relative;
   overflow: hidden;
 
+  // Same outer width as the content sections below
   @media (min-width: $breakpoint) {
     display: flex;
     overflow: visible;
+    max-width: calc(var(--page-width-large) + 2 * var(--page-gutter));
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
   }
 }
 
@@ -14,6 +20,14 @@ $breakpoint: 750px;
   flex-shrink: 0;
   z-index: 1;
   position: relative;
+
+  // The wrap carries the gutter on desktop
+  @media (min-width: $breakpoint) {
+    .wrap & {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
 }
 
 
