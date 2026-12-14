@@ -15,7 +15,9 @@ export const eventHighlight = {
           to: [{ type: "event" }],
           options: {
             filter: ({ document }) => {
-              const year = new Date().getFullYear();
+              // Festival year: switches to next year's festival from July.
+              const now = new Date();
+              const year = now.getFullYear() + (now.getMonth() >= 6 ? 1 : 0);
               const selectedIds = (document.highlightedEvents || [])
                 .map((item) => item._ref)
                 .filter(Boolean);
